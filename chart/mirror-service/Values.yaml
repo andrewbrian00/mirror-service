@@ -1,0 +1,17 @@
+replicaCount: 1
+image:
+  repository: "REPLACE_WITH_REGISTRY/myorg/mirror-service"
+  tag: "latest"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 4004
+ingress:
+  enabled: true
+  annotations: {}
+  hosts:
+    - host: mirror.local
+      paths:
+        - path: /
+          pathType: Prefix
+resources: {}
